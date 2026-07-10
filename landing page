@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Customized Budget Template</title>
+
+  <style>
+    :root {
+      --background: #FAF8F3;
+      --surface: #FFFFFF;
+      --navy: #173B57;
+      --text: #24323D;
+      --muted: #65737E;
+      --teal: #2F7D78;
+      --teal-light: #E8F3F1;
+      --orange: #F28C28;
+      --orange-hover: #D97216;
+      --green: #3A8D5D;
+      --coral: #D86456;
+      --border: #DDE4E7;
+      --shadow: 0 18px 45px rgba(23, 59, 87, 0.12);
+      --small-shadow: 0 8px 24px rgba(23, 59, 87, 0.09);
+      --radius: 18px;
+      --button-radius: 10px;
+      --max-width: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      font-size: 18px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-white {
+      background: var(--surface);
+    }
+
+    .section-soft {
+      background: var(--teal-light);
+    }
+
+    .section-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .section-navy .eyebrow {
+      color: #A9DBD5;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--navy);
+      font-family:
+        Manrope,
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+    }
+
+    .section-navy h2,
+    .section-navy h3 {
+      color: #FFFFFF;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(42px, 6vw, 68px);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: clamp(34px, 4.5vw, 50px);
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 23px;
+      letter-spacing: -0.02em;
+    }
+
+    p + p {
+      margin-top: 18px;
+    }
+
+    .lead {
+      max-width: 730px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: clamp(19px, 2vw, 23px);
+      line-height: 1.55;
+    }
+
+    .section-navy .lead,
+    .section-navy p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .center .lead {
+      margin-inline: auto;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .center .button-row {
+      justify-content: center;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 28px;
+      border: 0;
+      border-radius: var(--button-radius);
+      background: var(--orange);
+      box-shadow: 0 8px 22px rgba(242, 140, 40, 0.25);
+      color: #FFFFFF;
+      cursor: pointer;
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      transition:
+        transform 160ms ease,
+        background 160ms ease,
+        box-shadow 160ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--orange-hover);
+      box-shadow: 0 12px 28px rgba(217, 114, 22, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .button-secondary {
+      border: 2px solid var(--navy);
+      background: transparent;
+      box-shadow: none;
+      color: var(--navy);
+    }
+
+    .button-secondary:hover,
+    .button-secondary:focus-visible {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .microcopy {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .section-navy .microcopy {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Header */
+
+    .site-header {
+      background: rgba(250, 248, 243, 0.96);
+      border-bottom: 1px solid rgba(23, 59, 87, 0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--navy);
+      font-family: Manrope, Inter, sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header-button {
+      min-height: 46px;
+      padding: 11px 19px;
+      font-size: 15px;
+    }
+
+    /* Hero */
+
+    .hero {
+      position: relative;
+      padding: 90px 0 100px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      top: -170px;
+      right: -170px;
+      border-radius: 50%;
+      background: rgba(47, 125, 120, 0.09);
+      content: "";
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      align-items: center;
+      gap: 64px;
+      grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
+    }
+
+    .hero-list {
+      display: grid;
+      gap: 11px;
+      margin-top: 26px;
+    }
+
+    .hero-list-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .check {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    /* Dashboard mockup */
+
+    .dashboard-wrap {
+      position: relative;
+    }
+
+    .dashboard {
+      padding: 28px;
+      border: 1px solid rgba(23, 59, 87, 0.1);
+      border-radius: 24px;
+      background: #FFFFFF;
+      box-shadow: var(--shadow);
+    }
+
+    .dashboard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+
+    .dashboard-title {
+      color: var(--navy);
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .dashboard-month {
+      padding: 6px 10px;
+      border-radius: 99px;
+      background: var(--teal-light);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .stat-grid {
+      display: grid;
+      gap: 13px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 14px;
+      background: #F6F8F8;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      margin-top: 3px;
+      color: var(--navy);
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .progress-section {
+      margin-top: 22px;
+    }
+
+    .progress-row {
+      margin-top: 17px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 7px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #E4EAEC;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--teal);
+    }
+
+    .progress-fill.green {
+      background: var(--green);
+    }
+
+    .progress-fill.coral {
+      background: var(--coral);
+    }
+
+    .floating-card {
+      position: absolute;
+      right: -26px;
+      bottom: -34px;
+      width: 210px;
+      padding: 17px;
+      border: 1px solid rgba(23, 59, 87, 0.08);
+      border-radius: 14px;
+      background: #FFFFFF;
+      box-shadow: var(--small-shadow);
+    }
+
+    .floating-card strong {
+      display: block;
+      color: var(--green);
+      font-size: 18px;
+    }
+
+    .floating-card span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Trust bar */
+
+    .trust-bar {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+
+    .trust-grid {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .trust-item {
+      text-align: center;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .trust-item span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Cards */
+
+    .card-grid {
+      display: grid;
+      gap: 22px;
+      margin-top: 42px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+      height: 100%;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      box-shadow: var(--small-shadow);
+    }
+
+    .card-icon {
+      display: inline-flex;
+      width: 48px;
+      height: 48px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      border-radius: 13px;
+      background: var(--teal-light);
+      color: var(--teal);
+      font-size: 23px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Split sections */
+
+    .split {
+      display: grid;
+      align-items: center;
+      gap: 65px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bullet-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+      list-style: none;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* Before and after */
+
+    .comparison {
+      display: grid;
+      gap: 24px;
+      margin-top: 42px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .comparison-card {
+      padding: 32px;
+      border-radius: var(--radius);
+    }
+
+    .comparison-before {
+      border: 1px solid rgba(216, 100, 86, 0.22);
+      background: #FFF3F1;
+    }
+
+    .comparison-after {
+      border: 1px solid rgba(47, 125, 120, 0.22);
+      background: #EFF8F6;
+    }
+
+    .comparison-card ul {
+      display: grid;
+      gap: 13px;
+      margin-top: 20px;
+      padding-left: 20px;
+    }
+
+    /* Testimonial */
+
+    .testimonial {
+      max-width: 850px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .quote-mark {
+      color: #A9DBD5;
+      font-family: Georgia, serif;
+      font-size: 72px;
+      line-height: 0.8;
+    }
+
+    .quote {
+      margin-top: 22px;
+      color: #FFFFFF;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .customer {
+      margin-top: 24px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 15px;
+    }
+
+    /* FAQ */
+
+    .faq {
+      max-width: 850px;
+      margin: 42px auto 0;
+    }
+
+    details {
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #FFFFFF;
+    }
+
+    summary {
+      position: relative;
+      padding: 20px 54px 20px 22px;
+      color: var(--navy);
+      cursor: pointer;
+      font-weight: 800;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      position: absolute;
+      top: 50%;
+      right: 22px;
+      color: var(--teal);
+      content: "+";
+      font-size: 25px;
+      transform: translateY(-50%);
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      padding: 0 22px 22px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 34px 0;
+      background: #102E44;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    footer p {
+      max-width: 850px;
+      margin-inline: auto;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 70px;
+      }
+
+      .dashboard-wrap {
+        width: min(100%, 600px);
+        margin-inline: auto;
+      }
+
+      .trust-grid,
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .floating-card {
+        right: 10px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        font-size: 17px;
+      }
+
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .site-header {
+        position: static;
+      }
+
+      .header-inner {
+        min-height: 68px;
+      }
+
+      .header-button {
+        display: none;
+      }
+
+      .hero {
+        padding: 58px 0 80px;
+      }
+
+      h1 {
+        font-size: 39px;
+      }
+
+      h2 {
+        font-size: 33px;
+      }
+
+      .lead {
+        font-size: 19px;
+      }
+
+      .button-row,
+      .button {
+        width: 100%;
+      }
+
+      .trust-grid,
+      .card-grid,
+      .comparison,
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-item {
+        padding: 5px 0;
+      }
+
+      .dashboard {
+        padding: 20px;
+      }
+
+      .floating-card {
+        position: static;
+        width: 100%;
+        margin-top: 14px;
+      }
+
+      .card,
+      .comparison-card {
+        padding: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Replace this with your business or product name -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">YOUR_LOGO_OR_BUSINESS_NAME</div>
+
+      <a
+        class="button header-button"
+        href="https://www.yourwebsite.com/get-my-budget"
+        target="_top"
+      >
+        Build My Budget
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div>
+          <span class="eyebrow">
+            A personalized money plan for real life
+          </span>
+
+          <h1>
+            Stop Wondering Where Your Money Went
+          </h1>
+
+          <p class="lead">
+            Start using every paycheck to cover your bills, build an
+            emergency fund, and make steady progress on your debt—with a
+            budget designed around your real income and expenses.
+          </p>
+
+          <div class="hero-list">
+            <div class="hero-list-item">
+              <span class="check">✓</span>
+              <span>Plan bills and everyday expenses with confidence</span>
+            </div>
+
+            <div class="hero-list-item">
+              <span class="check">✓</span>
+              <span>Build emergency savings one paycheck at a time</span>
+            </div>
+
+            <div class="hero-list-item">
+              <span class="check">✓</span>
+              <span>Make realistic debt payments without giving up everything</span>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <a
+              class="button"
+              href="https://www.yourwebsite.com/get-my-budget"
+              target="_top"
+            >
+              Build My Custom Budget
+            </a>
+
+            <a class="button button-secondary" href="#whats-included">
+              See What’s Included
+            </a>
+          </div>
+
+          <p class="microcopy">
+            Simple to use. Personalized to your real numbers.
+            No advanced spreadsheet skills required.
+          </p>
+        </div>
+
+        <!-- PRODUCT MOCKUP -->
+        <div class="dashboard-wrap" aria-label="Example budget dashboard">
+          <div class="dashboard">
+            <div class="dashboard-top">
+              <div class="dashboard-title">My Monthly Budget</div>
+              <div class="dashboard-month">Example Data</div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat">
+                <div class="stat-label">Monthly income</div>
+                <div class="stat-value">$4,250</div>
+              </div>
+
+              <div class="stat">
+                <div class="stat-label">Bills covered</div>
+                <div class="stat-value">100%</div>
+              </div>
+
+              <div class="stat">
+                <div class="stat-label">Emergency savings</div>
+                <div class="stat-value">$750</div>
+              </div>
+
+              <div class="stat">
+                <div class="stat-label">Extra debt payment</div>
+                <div class="stat-value">$185</div>
+              </div>
+            </div>
+
+            <div class="progress-section">
+              <div class="progress-row">
+                <div class="progress-label">
+                  <span>Starter emergency fund</span>
+                  <span>75%</span>
+                </div>
+
+                <div class="progress-track">
+                  <div class="progress-fill green" style="width: 75%;"></div>
+                </div>
+              </div>
+
+              <div class="progress-row">
+                <div class="progress-label">
+                  <span>Monthly expenses planned</span>
+                  <span>92%</span>
+                </div>
+
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 92%;"></div>
+                </div>
+              </div>
+
+              <div class="progress-row">
+                <div class="progress-label">
+                  <span>Credit-card payoff progress</span>
+                  <span>38%</span>
+                </div>
+
+                <div class="progress-track">
+                  <div class="progress-fill coral" style="width: 38%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-card">
+            <strong>+$125 saved</strong>
+            <span>Example monthly emergency-fund progress</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="trust-bar">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <strong>Personalized</strong>
+          <span>Built around your numbers</span>
+        </div>
+
+        <div class="trust-item">
+          <strong>Easy to Use</strong>
+          <span>No complex formulas</span>
+        </div>
+
+        <div class="trust-item">
+          <strong>Made for Real Life</strong>
+          <span>Flexible spending categories</span>
+        </div>
+
+        <div class="trust-item">
+          <strong>Goal Focused</strong>
+          <span>Save and reduce debt</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section section-white">
+      <div class="container center">
+        <span class="eyebrow">You are not failing</span>
+
+        <h2>
+          Your Money Should Give You More Security—Not More Stress
+        </h2>
+
+        <p class="lead">
+          You pay the bills, try to avoid unnecessary spending, and promise
+          yourself that next month will be different. But groceries,
+          transportation, debt payments, and unexpected expenses keep
+          competing for the same paycheck.
+        </p>
+
+        <p class="lead">
+          The problem may not be your discipline. It may be that your old
+          budget was never designed for your actual life.
+        </p>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="whats-included" class="section section-soft">
+      <div class="container">
+        <div class="center">
+          <span class="eyebrow">Everything in one clear place</span>
+
+          <h2>What Your Customized Budget Includes</h2>
+
+          <p class="lead">
+            A practical system for deciding what every paycheck needs to do
+            before the money disappears.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-icon">▦</div>
+            <h3>Monthly Dashboard</h3>
+            <p>
+              See your income, bills, savings, debt payments, and available
+              spending money at a glance.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">$</div>
+            <h3>Paycheck Planner</h3>
+            <p>
+              Decide what each paycheck needs to cover before bills and
+              everyday spending compete for it.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">↗</div>
+            <h3>Emergency Fund Tracker</h3>
+            <p>
+              Break a large savings goal into smaller milestones that feel
+              realistic and motivating.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">↓</div>
+            <h3>Debt Payoff Tracker</h3>
+            <p>
+              Organize balances and payments so you can clearly see your
+              progress over time.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">◷</div>
+            <h3>Sinking Fund Planner</h3>
+            <p>
+              Prepare for car repairs, holidays, medical costs, school
+              expenses, and annual bills.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">✎</div>
+            <h3>Flexible Categories</h3>
+            <p>
+              Customize the template around your household instead of forcing
+              your life into rigid percentages.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DIFFERENCE -->
+    <section class="section section-white">
+      <div class="container split">
+
+        <div>
+          <span class="eyebrow">A realistic approach</span>
+
+          <h2>
+            A Budget Built Around Your Life—Not Someone Else’s Rules
+          </h2>
+
+          <p>
+            Your housing costs, income, family responsibilities, debts, and
+            priorities are different from everyone else’s.
+          </p>
+
+          <p>
+            Instead of forcing you into a one-size-fits-all formula, your
+            customized template helps you create a plan using the numbers you
+            actually have today.
+          </p>
+
+          <ul class="bullet-list">
+            <li>
+              <span class="check">✓</span>
+              <span>Works with weekly, biweekly, or monthly income</span>
+            </li>
+
+            <li>
+              <span class="check">✓</span>
+              <span>Allows for changing and irregular expenses</span>
+            </li>
+
+            <li>
+              <span class="check">✓</span>
+              <span>Makes room for realistic personal spending</span>
+            </li>
+
+            <li>
+              <span class="check">✓</span>
+              <span>Keeps savings and debt goals visible</span>
+            </li>
+          </ul>
+
+          <div class="button-row">
+            <a
+              class="button"
+              href="https://www.yourwebsite.com/get-my-budget"
+              target="_top"
+            >
+              Create My Money Plan
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Imagine your next payday</span>
+
+          <h3>Know exactly what your paycheck needs to do.</h3>
+
+          <p>
+            Your essential bills are accounted for. Your grocery and
+            transportation money is visible. Your emergency savings and debt
+            payments are part of the plan—not something you hope to afford at
+            the end of the month.
+          </p>
+
+          <p>
+            You can make everyday decisions with more confidence because you
+            know what is available and what has already been assigned.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BEFORE AND AFTER -->
+    <section class="section section-soft">
+      <div class="container">
+        <div class="center">
+          <span class="eyebrow">A clearer way forward</span>
+          <h2>From Financial Fog to a Clear Monthly Plan</h2>
+        </div>
+
+        <div class="comparison">
+          <div class="comparison-card comparison-before">
+            <h3>Before</h3>
+
+            <ul>
+              <li>Checking your balance before every purchase</li>
+              <li>Getting surprised by irregular bills</li>
+              <li>Saving only when money is left over</li>
+              <li>Using credit cards for emergencies</li>
+              <li>Feeling like debt never moves</li>
+            </ul>
+          </div>
+
+          <div class="comparison-card comparison-after">
+            <h3>After</h3>
+
+            <ul>
+              <li>Knowing what every paycheck needs to cover</li>
+              <li>Planning for bills before they arrive</li>
+              <li>Treating savings as part of the plan</li>
+              <li>Preparing for irregular expenses</li>
+              <li>Seeing measurable debt progress</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAVINGS + DEBT -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="center">
+          <span class="eyebrow">Progress you can maintain</span>
+          <h2>Save for Emergencies While Paying Down Debt</h2>
+
+          <p class="lead">
+            You do not have to choose between protecting your household and
+            making progress on what you owe.
+          </p>
+        </div>
+
+        <div class="card-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <article class="card">
+            <div class="card-icon">↗</div>
+            <h3>Build Financial Breathing Room</h3>
+
+            <p>
+              Start with a goal that fits your current reality—whether that is
+              $100, $500, one utility payment, or one month of essential
+              expenses.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">↓</div>
+            <h3>Make Sustainable Debt Progress</h3>
+
+            <p>
+              Create a debt plan that moves you forward without pretending
+              groceries, transportation, family needs, and everyday life do
+              not exist.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section class="section section-navy">
+      <div class="container testimonial">
+        <div class="quote-mark">“</div>
+
+        <p class="quote">
+          Before using my customized budget, I felt like every unexpected
+          expense put us back at zero. For the first time, we could see how
+          much to save and what we could realistically put toward debt.
+        </p>
+
+        <p class="customer">
+          Replace this sample with a genuine customer testimonial before
+          publishing.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="center">
+          <span class="eyebrow">Common questions</span>
+          <h2>You Don’t Need to Be a Financial Expert</h2>
+        </div>
+
+        <div class="faq">
+
+          <details>
+            <summary>What if my income changes every month?</summary>
+            <div class="faq-answer">
+              The template can be adjusted for variable income. You can plan
+              around your minimum expected income, add additional earnings,
+              and update the budget as your income changes.
+            </div>
+          </details>
+
+          <details>
+            <summary>Do I need spreadsheet experience?</summary>
+            <div class="faq-answer">
+              No. The template is designed to be approachable for everyday
+              users. You only need to enter or update your financial
+              information in the appropriate categories.
+            </div>
+          </details>
+
+          <details>
+            <summary>Do I have to stop buying everything I enjoy?</summary>
+            <div class="faq-answer">
+              No. The goal is intentional spending, not punishment. A
+              sustainable budget should make room for realistic personal
+              spending whenever your financial situation allows it.
+            </div>
+          </details>
+
+          <details>
+            <summary>Can couples and families use it?</summary>
+            <div class="faq-answer">
+              Yes. You can organize shared income, household bills, individual
+              spending, family goals, savings, and multiple debts in one plan.
+            </div>
+          </details>
+
+          <details>
+            <summary>Can young adults use the template?</summary>
+            <div class="faq-answer">
+              Yes. It can help organize rent, transportation, student loans,
+              credit-card payments, savings, and other independent living
+              expenses.
+            </div>
+          </details>
+
+          <details>
+            <summary>Will this guarantee that I become debt-free?</summary>
+            <div class="faq-answer">
+              No budgeting product can guarantee a particular financial
+              outcome. Your results depend on your income, expenses, debt,
+              decisions, and consistency. The template provides organization,
+              clarity, and a practical planning system.
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section section-navy">
+      <div class="container center">
+        <span class="eyebrow">Start with the numbers you have today</span>
+
+        <h2>Make Your Next Paycheck Part of a Real Plan</h2>
+
+        <p class="lead">
+          Stop hoping there will be money left to save. Create a budget that
+          helps you cover everyday expenses, prepare for emergencies, and
+          make consistent progress on debt.
+        </p>
+
+        <div class="button-row">
+          <a
+            class="button"
+            href="https://www.yourwebsite.com/get-my-budget"
+            target="_top"
+          >
+            Build My Custom Budget
+          </a>
+        </div>
+
+        <p class="microcopy">
+          No perfect income or perfect financial history required.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        This product is intended for educational and personal budgeting
+        purposes. It does not provide financial, investment, tax, or legal
+        advice. Individual financial outcomes vary.
+      </p>
+
+      <p style="margin-top: 12px;">
+        © 2026 YOUR_LOGO_OR_BUSINESS_NAME. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
